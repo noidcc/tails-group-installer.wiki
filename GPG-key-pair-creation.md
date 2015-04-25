@@ -1,0 +1,1 @@
+Script to create secring and pubring per user.
