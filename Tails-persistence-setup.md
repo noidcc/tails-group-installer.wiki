@@ -1,0 +1,2 @@
+- Is there a workaround for creating persistence without rebooting into Tails?
+- Which are the security limitations about it?
