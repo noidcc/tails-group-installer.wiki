@@ -55,7 +55,7 @@ configuration with key exchange, address book and OTR activated.
 9. Clone Tails
 10. Create persistence volume
 11. Copy persistence folders
-12. Iterate from 6 to 9 until all user/devices are created
+12. Iterate from 8 to 11 until all user/devices are created
 
 
 
