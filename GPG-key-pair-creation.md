@@ -1,16 +1,17 @@
-Specification: Script to create secring and pubring per user.
+# Specification: Script to create secring and pubring per user.
 
-Pre: we have a file with **n** lines containing mail_address:passphrase
-Post: we have:
+**Pre**: we have a file with **n** lines containing mail_address:passphrase  
+**Post**: we have:  
 `secring_1` -> private key user 1 
 ...
 `secring_n` -> private key user n 
 
-`pubring` -> public keyring for all users (same for all users) 
+`pubring` -> public keyring for all users (same for all users)   
 `trustdb` -> key database of trusted keys (same for all users) 
 
-Algorism:  
-Loop (for each user)  
+**Doc**: [https://www.gnupg.org/documentation/manuals/gnupg/Unattended-GPG-key-generation.html](https://www.gnupg.org/documentation/manuals/gnupg/Unattended-GPG-key-generation.html)  
+**Algorism**:  
+--------------------------------Loop (for each user)--------------------------------------  
   
 **1. Create a file n_batch** with needed data for each user      
 Example:  `%echo Generating a basic OpenPGP key  `
@@ -25,9 +26,9 @@ Example:  `%echo Generating a basic OpenPGP key  `
           `%secring sercring_n.sec`  
           `%commit`  
           `%echo done`   
-**2. Create key pair with:** "`gpg --batch n_batch --gen-key`"  
-End Loop  
-**3. Edit trust of all public keys ** 
+**2. Create key pair with:** "`gpg --batch n_batch --gen-key`"**  
+------------------------------------End Loop --------------------------------------  
+**3. Edit trust of all public keys**  
 GnuPG doesn't allow non-interactive  assignation of maximum trust to a key so we must:  
 **3.1 Export trust:** `gpg --export-ownertrust > trust.txt`  
 We get a file like:  
