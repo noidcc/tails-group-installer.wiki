@@ -1,4 +1,4 @@
-###  Specification: Script to create secring and pubring per user.
+### Script to create secring and pubring per user.
 
 **Pre**: we have a file with **n** lines containing mail_address:passphrase  
 **Post**: we have:  
