@@ -13,14 +13,14 @@ Pidgin configuration relies in three files wich must be created:
 *  `otr.fingerpirnts` for the entire group.  
 
 **Algorism**  
---------------------------------Loop (for each user)-------------------------------------- 
+--------------------------------Loop (for each user)--------------------------------------   
 **1. Creation of DSA keys**  
 1.1 Generate parameters:  
-`openssl genpkey -genparam -algorithm DSA out tfctestdsap.pem -pkeyopt dsa_paramgen_bits: 1024` 
+`openssl genpkey -genparam -algorithm DSA out tfctestdsap.pem -pkeyopt dsa_paramgen_bits: 1024`   
 1.2 Generate key in text mode:  
 `openssl genpkey -paramfile tfctestdsap.pem out tfctestdsak.pem -text`  
 **2. Creation of account.xml**  
- ------------------------------------End Loop --------------------------------------
+ ------------------------------------End Loop --------------------------------------  
 **3. Extract fingerprints**  
 
 ## Sample profile files  
@@ -65,19 +65,19 @@ To be modified by the script with user data.
 Same for each user.  
   
 3.3 Settings:  
-`<setting name='buddy_icon_timestamp' type='int'>0</setting> ` 
-`<setting name='auth_plain_in_clear' type='bool'>0</setting> ` 
-`<setting name='custom_smileys' type='bool'>1</setting>` 
-`<setting name='port' type='int'>5222</setting>` 
-`<setting name='connect_server' type='string'>4cjw6cwpeaeppfqz.onion</setting>` 
-`<setting name='ft_proxies' type='string'>proxy.riseup.net</setting> ` 
-`<setting name='check-mail' type='bool'>0</setting>` 
-`<setting name='connection_security' type='string'>require_tls</setting>` 
-`<setting name='use-global-buddyicon' type='bool'>1</setting>` 
-`<setting name='silence-suppression' type='bool'>0</setting>` 
+`<setting name='buddy_icon_timestamp' type='int'>0</setting> `  
+`<setting name='auth_plain_in_clear' type='bool'>0</setting> `  
+`<setting name='custom_smileys' type='bool'>1</setting>`  
+`<setting name='port' type='int'>5222</setting>`  
+`<setting name='connect_server' type='string'>4cjw6cwpeaeppfqz.onion</setting>`  
+`<setting name='ft_proxies' type='string'>proxy.riseup.net</setting> `  
+`<setting name='check-mail' type='bool'>0</setting>`  
+`<setting name='connection_security' type='string'>require_tls</setting>`   
+`<setting name='use-global-buddyicon' type='bool'>1</setting>`  
+`<setting name='silence-suppression' type='bool'>0</setting>`  
+`<settings ui='gtk-gaim'>`  
+`<setting name='auto-login' type='bool'>1</setting>`  
   
 Same for each user
  
-		<settings ui='gtk-gaim'> 
-			<setting name='auto-login' type='bool'>1</setting> 
-		</settings>  
+ 
