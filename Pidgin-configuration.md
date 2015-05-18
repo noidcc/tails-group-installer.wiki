@@ -1,5 +1,29 @@
 ## Persistence activation
-## Profile files
+## Profile files  
+Pidgin configuration relies in three files wich must be created:
+
+`otr.private_key`: private dsa key, 1024 bits.  
+`otr.fingerprints`: fingerprints of verified contacts  
+`accounts.xml`: account information and config.    
+## Specification ##
+**Pre:** we have a file with n lines containing mail_address:passphrase  
+**Post**: we have created:  
+*  `otr.private_key` file for each user
+*  `accounts.xml`for each user
+*  `otr.fingerpirnts` for the entire group.  
+
+**Algorism**  
+--------------------------------Loop (for each user)-------------------------------------- 
+**1. Creation of DSA keys**  
+1.1 Generate parameters:  
+`openssl genpkey -genparam -algorithm DSA out tfctestdsap.pem -pkeyopt dsa_paramgen_bits: 1024` 
+1.2 Generate key in text mode:  
+`openssl genpkey -paramfile tfctestdsap.pem out tfctestdsak.pem -text`  
+**2. Creation of account.xml**  
+ ------------------------------------End Loop --------------------------------------
+**3. Extract fingerprints**  
+
+## Sample profile files  
 **1. otr.private_key**  
 (privkeys   
  (account   
@@ -15,4 +39,16 @@
   )   
  )   
  )   
+**2. otr.fignerprints**  
+Contains lines as:  
+`tfctest1@riseup.net tfctest2@riseup.net/ riseup prpl-jabber b3d9bfedde1b22a82410b3cc0d499e18211eb03e smp`
+
+Being:  
+[own accout]		tfctest1@riseup.net  
+[verified account]	tfctest2@riseup.net/riseup  
+[protocol]		prpl-jabber  
+[fingerprint]		b3d9bfedde1b22a82410b3cc0d499e18211eb03e	  		
+[verification method] 	smp  <--- socialist millionaire problem   
+
+**3. accounts.xml**  
 
