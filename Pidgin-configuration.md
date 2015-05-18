@@ -51,4 +51,33 @@ Being:
 [verification method] 	smp  <--- socialist millionaire problem   
 
 **3. accounts.xml**  
-
+Three main sections per account:  
+3.1 Account data  
+`<protocol>prpl-jabber</protocol>`
+`<name>tfctest2@riseup.net/riseup</name>` 
+`<password>PAssWoooord</password>`  
+To be modified by the script with user data.  
+  
+3.2 Statuses:  
+`<status type='available' name='Available' active='true'>`  
+`    <attributes/>   `
+`</status>  `  
+Same for each user.  
+  
+3.3 Settings:  
+`<setting name='buddy_icon_timestamp' type='int'>0</setting> ` 
+`<setting name='auth_plain_in_clear' type='bool'>0</setting> ` 
+`<setting name='custom_smileys' type='bool'>1</setting>` 
+`<setting name='port' type='int'>5222</setting>` 
+`<setting name='connect_server' type='string'>4cjw6cwpeaeppfqz.onion</setting>` 
+`<setting name='ft_proxies' type='string'>proxy.riseup.net</setting> ` 
+`<setting name='check-mail' type='bool'>0</setting>` 
+`<setting name='connection_security' type='string'>require_tls</setting>` 
+`<setting name='use-global-buddyicon' type='bool'>1</setting>` 
+`<setting name='silence-suppression' type='bool'>0</setting>` 
+  
+Same for each user
+ 
+		<settings ui='gtk-gaim'> 
+			<setting name='auto-login' type='bool'>1</setting> 
+		</settings>  
