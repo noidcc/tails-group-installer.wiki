@@ -19,4 +19,9 @@ Specify once per wizard step to run. Steps are: bootstarp, configure, delete.
 Unsupportre. Developers only.
 
 ### Possible commad to create persistence in other volumes.  
+`tails-persistence-setup --force --override-boot-device /org/freedesktop/UDisks/devices/sdc --override-system-partition /org/freedesktop/UDisks/devices/sdc1 --passphrase [Passphrase] --step bootsrap`  
 
+Results:  
+- Launches Setup  
+- Asks for Passphrase ignoring passphrase passed in command  
+- Fails with warning: "Failed org.freedesktop.UDisks.Error.PermissionDenied: Not Authorized"  
