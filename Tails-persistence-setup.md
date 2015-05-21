@@ -16,7 +16,7 @@ _tails-persistence-setup actually knows how to set up persistence on arbitrary d
 Specify once per wizard step to run. Steps are: bootstarp, configure, delete.  
 ### From de --help command.  
 `--passphrase` 
-Unsupportre. Developers only.
+Unsupported. Developers only.
 
 ### Possible commad to create persistence in other volumes.  
 `tails-persistence-setup --force --override-boot-device /org/freedesktop/UDisks/devices/sdc --override-system-partition /org/freedesktop/UDisks/devices/sdc1 --passphrase [Passphrase] --step bootsrap`  
