@@ -1,7 +1,8 @@
 ## Installation and persistence
 ### tails-addtional-install
 
-Tails allows to install packages available in Debian. As far as the system image can't be modified the installation must be done each time Tails boot. [Tails: additional-software](https://tails.boum.org/doc/advanced_topics/additional_software/index.en.html)  
+Tails allows to install packages available in Debian. As far as the system image can't be modified the installation must be done each time Tails boot but with [Apt-packages persistence] (https://tails.boum.org/doc/first_steps/persistence/configure/index.en.html#index8h2) download must be done just once.   
+[Tails: additional-software](https://tails.boum.org/doc/advanced_topics/additional_software/index.en.html)  
 Icedove route through Tor must be enabled configuring it's proxy to: `SOCKS5, 127.0.0.1, 9061`  
 Complete info in [Tails: stream-isolation](https://tails.boum.org/contribute/design/stream_isolation/)
 
