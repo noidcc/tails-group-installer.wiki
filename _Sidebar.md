@@ -5,7 +5,7 @@
 [Basic functionality scheme](https://github.com/noidcc/tails-group-installer/wiki#4-basic-functionality-scheme)
 
 ## Questions ##
-[Implementation] (https://github.com/noidcc/tails-group-installer/wiki/Questions)  
+[Implementation] (https://github.com/noidcc/tails-group-installer/wiki/Implementation-questions)  
 [Design, goals, etc] (https://github.com/noidcc/tails-group-installer/wiki/Design,-goals-questions)  
 ## Implementation #
 [Cloning Tails]  (https://github.com/noidcc/tails-group-installer/wiki/Cloning-Tails)  
