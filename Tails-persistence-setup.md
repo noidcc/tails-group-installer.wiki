@@ -25,3 +25,48 @@ Results:
 - Launches Setup  
 - Asks for Passphrase ignoring passphrase passed in command  
 - Fails with warning: "Failed org.freedesktop.UDisks.Error.PermissionDenied: Not Authorized"  
+
+### Solution to freedesktop permission fail.
+Actually there're 2 tails-persistence-setup in Tails  
+`/usr/bin/tails-persistence-setup` 
+`/usr/share/bin/tails-persistence-setup`    
+Second one code is:  
+`#!/bin/sh` 
+`set -e`   
+`RUN_AS_USER=tails-persistence-setup`  
+`xhost +SI:localuser:"$RUN_AS_USER"`  
+`sudo -u "$RUN_AS_USER" /usr/bin/tails-persistence-setup $@"`  
+`xhost -SI:localuser:"$RUN_AS_USER"`  
+Runing as root `/usr/bin/tails-persistence-setup` solves permission problem.  
+It should be possiblee to give user  `tails-persistence-setup`  permissions on removable devices by editing:   
+`/etc/polkit-1/localauthority/10-vendor.d/org.boum.tails.pkla`  
+Actually containing:  
+`[Modify internal storage devices]`  
+`Identity=unix-user:tails-persistence-setup`  
+`Action=org.freedesktop.udisks.change-system-internal`  
+`ResultAny=yes`  
+   
+`[Mount internal storage devices]`   
+`Identity=unix-user:tails-persistence-setup`  
+`Action=org.freedesktop.udisks.filesystem-mount-system-internal`  
+`ResultAny=yes` 
+  
+`[Unlock encrypted storage devices]`   
+`Identity=unix-user:tails-persistence-setup`  
+`Action=org.freedesktop.udisks.luks-unlock`    
+`ResultAny=yes` 
+
+By adding:    
+
+`[Modify storage devices]`  
+`Identity=unix-user:tails-persistence-setup`  
+`Action=org.freedesktop.udisks.change`  
+`ResultAny=yes`  
+   
+`[Modify storage devices]`   
+`Identity=unix-user:tails-persistence-setup`  
+`Action=org.freedesktop.udisks.filesystem-mount`  
+`ResultAny=yes`  
+
+But, no results by now.  
+    
